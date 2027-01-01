@@ -14,12 +14,12 @@ Three problems from the audit of the current page:
 
 ## 2. Lighthouse audit (Mobile)
 
-| Category | Score | Top finding | Fix |
-|---|---|---|---|
-| Performance | 100 | Render-blocking request: `style.css` (310 bytes) | Keep the file small, or inline it in `index.html` if it starts to slow the page |
-| Accessibility | 100 | No failed automated checks | Keep it by checking contrast, alt text and form labels on new pages |
-| Best Practices | 96 | Console error: `https://asmaa388.github.io/favicon.ico` returns 404 | Add a favicon file and link it with `<link rel="icon">` in `<head>` |
-| SEO | 90 | Document does not have a meta description | Add `<meta name="description">` in the `<head>` of `index.html` |
+| Category       | Score | Top finding                                                         | Fix                                                                             |
+| -------------- | ----- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Performance    | 100   | Render-blocking request: `style.css` (310 bytes)                    | Keep the file small, or inline it in `index.html` if it starts to slow the page |
+| Accessibility  | 100   | No failed automated checks                                          | Keep it by checking contrast, alt text and form labels on new pages             |
+| Best Practices | 96    | Console error: `https://asmaa388.github.io/favicon.ico` returns 404 | Add a favicon file and link it with `<link rel="icon">` in `<head>`             |
+| SEO            | 90    | Document does not have a meta description                           | Add `<meta name="description">` in the `<head>` of `index.html`                 |
 
 Lighthouse also noted that `style.css` is cached for only 10 minutes. GitHub Pages sets this, and the estimated saving is 0 KiB, so no change is needed now.
 
@@ -28,17 +28,17 @@ Lighthouse also noted that `style.css` is cached for only 10 minutes. GitHub Pag
 ## 3. Goals
 
 - Score 95 or more in all four Lighthouse categories on Mobile for every new page (today: 100, 100, 96, 90).
-- Keep Largest Contentful Paint at 2.5 seconds or less on the home, catalogue and About pages.
+- Keep Largest Contentful Paint at 2.5 seconds or less on the home, catalogue and About pages, measured with Lighthouse on Mobile before each release.
 - Store 100% of valid “Notify me” submissions, checked with an automated test before each release.
 
 ## 4. Proposed site
 
-| Page or feature | Type | Why |
-|---|---|---|
-| Home and About | Static | The content rarely changes and loads quickly. |
+| Page or feature      | Type       | Why                                                         |
+| -------------------- | ---------- | ----------------------------------------------------------- |
+| Home and About       | Static     | The content rarely changes and loads quickly.               |
 | Searchable catalogue | Full-stack | Books and stock change often and must come from a database. |
-| “Notify me” form | Full-stack | Leads must be validated, stored and kept private. |
-| Sales lead list | Full-stack | Only signed-in staff may view and update leads. |
+| “Notify me” form     | Full-stack | Leads must be validated, stored and kept private.           |
+| Sales lead list      | Full-stack | Only signed-in staff may view and update leads.             |
 
 All pages will be designed for phones first.
 
@@ -65,10 +65,10 @@ All pages will be designed for phones first.
 
 ## 8. Risks
 
-| Risk | What we would do |
-|---|---|
-| The book list goes out of date again. | Give staff one simple way to update stock and name an owner for it. |
-| Lead data is exposed or misused. | Use HTTPS, require sign-in for staff, collect only what is needed and support unsubscribing. |
+| Risk                                  | What we would do                                                                             |
+| ------------------------------------- | -------------------------------------------------------------------------------------------- |
+| The book list goes out of date again. | Give staff one simple way to update stock and name an owner for it.                          |
+| Lead data is exposed or misused.      | Use HTTPS, require sign-in for staff, collect only what is needed and support unsubscribing. |
 
 ## Part A answers
 
